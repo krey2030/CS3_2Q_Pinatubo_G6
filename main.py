@@ -27,10 +27,10 @@ Title for program [also we should have a theme by default i am muon-themed]
 from os import system as sys #makes it simple
 import time
 from important_module import *
-from _lastname1_ import *#for the getting function??
-from _lastname2_ import *
+#from _lastname1_ import *#the one that would create/delete the tray and beaker, and defines they are glassware
+#from _lastname2_ import *#the one that would give information for beakers
 
-"""
+"""#the one that would give information for beakers
 from abc import *   
 class Sensor(ABC):
     @abstractmethod
@@ -42,9 +42,12 @@ class TempSensor(Sensor):
     
 class PHSensor(Sensor):
     def get_reading(self):print(f"{effect(22)}{effect(23)}{effect(4)}The pH of beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.pH}{effect(22)}{effect(24)}")
-"""
+
+#need more sensor types    
 
 """
+
+"""#the one that would create/delete the tray and beaker, and defines they are glassware
 class Glassware:
     def __init__(self, object_type="Glassware"):
         self.object_type = object_type
@@ -54,7 +57,7 @@ class Beaker(Glassware):
         super().__init__(object_type)
         self.filled = False
         self.varname = None
-    def fill(self, varname, Temp, pH):
+    def fill(self, varname, Temp, pH, property3, property4, property5):
         self.Temp = Temp
         self.pH = pH
         self.filled = True
@@ -68,8 +71,8 @@ class Beaker(Glassware):
             else:Sensor().get_reading(self)#without the parenthesis, it doesnt work, but finally done WITHOUT AI
         
     def __str__(self):
-        if self.filled:return f"Filled {effect(3)}Glassware{effect(23)} Beaker labeled {effect(1)}{self.varname}{effect(22)}"
-        else:return f"{effect(1)}Empty {effect(3)}Glassware{effect(23)} Beaker{effect(22)}"
+        if self.filled:return f"Filled {effect(3)}{self.object_type}{effect(23)} Beaker labeled {effect(1)}{self.varname}{effect(22)}"
+        else:return f"{effect(1)}Empty {effect(3)}{self.object_type}{effect(23)} Beaker{effect(22)}"
 
 class Tray:
     def __init__(self):
@@ -84,15 +87,15 @@ class Tray:
 def Program_run():#starts program and simple explanation
     sys("cls")
     time.sleep(0.5)
-    print(f"You opened 『{effect(1)}Unstably Living Beakers:{effect(22)} {effect(3)}[more title]{effect(23)}』 program. You can organize a tray into existence that will compose 5 beakers.")
+    print(f"You opened 『{effect(1)}Unstably Living Beakers:{effect(22)} {effect(3)}[more title]{effect(23)}』 program. This program is a system that handles a tray collection in the inventory.")
     time.sleep(0.5)
-    print(f"You can delete the tray and view the trays too. This program trayns you for organizing the inventory.")
+    print(f"You can organize a tray into existence that will compose 5 beakers. You can delete the tray and view the trays too.")
     time.sleep(0.5)
-    print(f"The beakers are unstably living⏳, and travels vast distances, just like a 𝓂 𝓊𝑜𝓃 ⚛. They travel so vast they get lost into the system.")
+    #print(f"The beakers are unstably living⏳, and travels vast distances, just like a 𝓂 𝓊𝑜𝓃 ⚛. They travel so vast they get lost into the system.")
+    #time.sleep(0.5)
+    print(f"The beakers can {effect(4)}be filled with a liquid; the liquid will have 2 properties: {effect(1)}pH{effect(22)} and {effect(1)}Temperature{effect(22)}{effect(24)}.")#main point of FA3
     time.sleep(0.5)
-    print(f"The beakers can now {effect(4)}be filled with a liquid; the liquid will have 2 properties: {effect(1)}pH{effect(22)} and {effect(1)}Temperature{effect(22)}{effect(24)}.")#main point of FA3
-    time.sleep(0.5)
-    print(f"{effect(4)}You can use a {effect(1)}sensor{effect(22)} that could either check the {effect(1)}temperature{effect(22)} or the {effect(1)}pH{effect(22)} of the liquid.{effect(24)}")#main point of FA3
+    print(f"{effect(4)}You can use a {effect(1)}sensor{effect(22)} that could check the {effect(1)}temperature{effect(22)}, {effect(1)}pH{effect(22)},  of the liquid.{effect(24)}")#main point of FA3
     time.sleep(0.5)
     print(f"{effect(3)}...Yes, the tray itself will compose the beakers. When the tray is deleted, the beakers would also be lost.\n")
     time.sleep(0.5)
