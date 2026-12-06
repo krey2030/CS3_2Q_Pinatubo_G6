@@ -1,5 +1,6 @@
 #Kianne Margarette Quiambao
 from extra_features import *
+from mundo import *
 
 class Glassware:
     def __init__(self, object_type="Glassware"):
@@ -28,11 +29,10 @@ class Beaker(Glassware):
             elif SenseType == "Vol":VolMeasure.get_reading(self)
             elif SenseType == "mass":MassMeasure.get_reading(self)
             elif SenseType == "ρ":ρCalc.get_reading(self)
-            else:None#tanggalin none when fixing it
-                """ → IF NOT LET THE ERROR HAPPEN
+            else:
                 try: Sensor().get_reading(self)#without the parenthesis, it doesnt work; also intentional error  
-                except TypeError:print(f"{effect(3)}Can't instantiate abstract class Sensor with abstract method get_reading{effect(23)}"
-                """
+                except TypeError:print(f"{effect(3)}Can't instantiate abstract class Sensor with abstract method get_reading{effect(23)}")
+                    
     def __str__(self):
         if self.filled:
             return f"Filled {effect(3)}{self.object_type}{effect(23)} Beaker labeled {effect(1)}{self.varname}{effect(22)}"
