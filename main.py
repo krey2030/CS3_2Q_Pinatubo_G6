@@ -22,7 +22,7 @@ description example:
  → file 2: the one that would give information for beakers
 
 ※※Download the whole repository since it imports other files※※
-Title for program [also we should have a theme by default i am muon-themed]
+Title for program kasi i am muon themed, and explanation on how to use program  
 """
 from os import system as sys #makes it simple
 import time
@@ -38,13 +38,17 @@ class Sensor(ABC):
         None#my preference rather than pass
 
 class TempSensor(Sensor):
-    def get_reading(self):print(f"The temperature of beaker {self.varname} is {self.Temp}°C.")
-    
+    def get_reading(self):print(f"{effect(22)}{effect(23)}The temperature in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Temp}°C.{effect(22)}")
 class PHSensor(Sensor):
-    def get_reading(self):print(f"{effect(22)}{effect(23)}{effect(4)}The pH of beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.pH}{effect(22)}{effect(24)}")
-
-#need more sensor types    
-
+    def get_reading(self):print(f"{effect(22)}{effect(23)}The pH in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.pH}{effect(22)}")
+class ηSensor(Sensor):
+    def get_reading(self):print(f"{effect(22)}{effect(23)}The Viscosity in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.η}kg/m·s²{effect(22)}")
+class VolMeasure(Sensor):
+    def get_reading(self):print(f"{effect(22)}{effect(23)}The Volume in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Vol}mL{effect(22)}")
+class MassMeasure(Sensor):
+    def get_reading(self):print(f"{effect(22)}{effect(23)}The Mass in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Mass}g{effect(22)}")
+class ρCalc(Sensor):
+    def get_reading(self):print(f"{effect(22)}{effect(23)}The Density in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Mass/self.Vol}g/mL{effect(22)}")
 """
 
 """#the one that would create/delete the tray and beaker, and defines they are glassware
@@ -57,18 +61,23 @@ class Beaker(Glassware):
         super().__init__(object_type)
         self.filled = False
         self.varname = None
-    def fill(self, varname, Temp, pH, property3, property4, property5):
+    def fill(self, varname, Temp, pH, η, Vol, Mass):
+        self.varname = varname
         self.Temp = Temp
         self.pH = pH
+        self.η = η
+        self.Vol = Vol
+        self.Mass = Mass
         self.filled = True
-        self.varname = varname
     def sense(self, SenseType):
         if self.filled:
-            if SenseType == "temp":
-                TempSensor.get_reading(self)
-            elif SenseType == "ph":
-                PHSensor.get_reading(self)
-            else:Sensor().get_reading(self)#without the parenthesis, it doesnt work, but finally done WITHOUT AI
+            if SenseType == "temp":TempSensor.get_reading(self)
+            elif SenseType == "ph":PHSensor.get_reading(self)
+            elif SenseType == "η":ηSensor.get_reading(self)
+            elif SenseType == "vol":VolMeasure.get_reading(self)
+            elif SenseType == "mass":MassMeasure.get_reading(self)
+            elif SenseType == "ρ":ρCalc.get_reading(self)
+            else:Sensor().get_reading(self)#without the parenthesis, it doesnt work, also intentional error
         
     def __str__(self):
         if self.filled:return f"Filled {effect(3)}{self.object_type}{effect(23)} Beaker labeled {effect(1)}{self.varname}{effect(22)}"
@@ -87,15 +96,15 @@ class Tray:
 def Program_run():#starts program and simple explanation
     sys("cls")
     time.sleep(0.5)
-    print(f"You opened 『{effect(1)}Unstably Living Beakers:{effect(22)} {effect(3)}[more title]{effect(23)}』 program. This program is a system that handles a tray collection in the inventory.")
+    print(f"You opened 『{effect(1)}Unstably Living Beakers:{effect(22)} {effect(3)}Mu-own [laboratory final?]{effect(23)}』 program. This program is a system that handles a tray collection in the inventory.")
     time.sleep(0.5)
     print(f"You can organize a tray into existence that will compose 5 beakers. You can delete the tray and view the trays too.")
     time.sleep(0.5)
-    #print(f"The beakers are unstably living⏳, and travels vast distances, just like a 𝓂 𝓊𝑜𝓃 ⚛. They travel so vast they get lost into the system.")
-    #time.sleep(0.5)
-    print(f"The beakers can {effect(4)}be filled with a liquid; the liquid will have 2 properties: {effect(1)}pH{effect(22)} and {effect(1)}Temperature{effect(22)}{effect(24)}.")#main point of FA3
+    print(f"The beakers are unstably living⏳, and travels vast distances, just like a 𝓂 𝓊𝑜𝓃 ⚛. They travel so vast they can get lost into the system.")
     time.sleep(0.5)
-    print(f"{effect(4)}You can use a {effect(1)}sensor{effect(22)} that could check the {effect(1)}temperature{effect(22)}, {effect(1)}pH{effect(22)},  of the liquid.{effect(24)}")#main point of FA3
+    print(f"The beakers can be filled with a liquid; the liquid must have 6 properties:")
+    time.sleep(0.5)
+    print(f"{effect(1)}pH{effect(22)}, {effect(1)}Temp{effect(22)}erature, Viscosity【{effect(1)}η{effect(22)}】, {effect(1)}Vol{effect(22)}ume, {effect(1)}Mass{effect(22)}, and Density【{effect(1)}ρ{effect(22)}】. You can use a {effect(1)}sensor{effect(22)} that could check for each properties of liquid.")#main point of FA3
     time.sleep(0.5)
     print(f"{effect(3)}...Yes, the tray itself will compose the beakers. When the tray is deleted, the beakers would also be lost.\n")
     time.sleep(0.5)
