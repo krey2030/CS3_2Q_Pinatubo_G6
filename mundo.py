@@ -1,3 +1,5 @@
+from rey_intal import *
+
 from abc import *   
 class Sensor(ABC):
     @abstractmethod
