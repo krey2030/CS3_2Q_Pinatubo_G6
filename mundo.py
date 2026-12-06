@@ -1,4 +1,4 @@
-from rey_intal import *
+from extra_features import *
 
 from abc import *   
 class Sensor(ABC):
