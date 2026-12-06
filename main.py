@@ -50,7 +50,6 @@ class MassMeasure(Sensor):
 class ρCalc(Sensor):
     def get_reading(self):print(f"{effect(22)}{effect(23)}The Density in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Mass/self.Vol}g/mL{effect(22)}")
 
-
 #the one that would create／delete the tray and beaker, and defines they are glassware
 class Glassware:
     def __init__(self, object_type="Glassware"):
@@ -96,13 +95,13 @@ class Tray:
 def Program_run():#starts program and simple explanation
     sys("cls")
     time.sleep(0.5)
-    print(f"You opened 『{effect(1)}Unstably Living Beakers:{effect(22)} {effect(3)}Mu-own [laboratory final?]{effect(23)}』 program. This program is a system that handles a tray collection in the inventory.")
+    print(f"You opened 『{effect(1)}Unstably Living Beakers:{effect(22)} {effect(3)}Mu-own [laboratory final?]{effect(23)}』 program. This program is a system that handles beakers in a tray collection in the inventory.")
     time.sleep(0.5)
     print(f"You can organize a tray into existence that will compose 5 beakers. You can delete the tray and view the trays too.")
     time.sleep(0.5)
     print(f"The beakers are unstably living⏳, and travels vast distances, just like a 𝓂 𝓊𝑜𝓃 ⚛. They travel so vast they can get lost into the system.")
     time.sleep(0.5)
-    print(f"The beakers can be filled with a liquid; the liquid must have 6 properties:")
+    print(f"The beakers can be filled with a liquid; the liquid must have 7 properties:")
     time.sleep(0.5)
     print(f"{effect(1)}pH{effect(22)}, {effect(1)}Temp{effect(22)}erature, Viscosity【{effect(1)}η{effect(22)}】, {effect(1)}Vol{effect(22)}ume, {effect(1)}Mass{effect(22)}, and Density【{effect(1)}ρ{effect(22)}】. You can use a {effect(1)}sensor{effect(22)} that could check for each properties of liquid.")#main point of FA3
     time.sleep(0.5)
@@ -119,7 +118,8 @@ def Program_run():#starts program and simple explanation
             globals()[varname] = Tray()
             trays = list(dict.fromkeys(trays))
             time.sleep(0.5)
-        elif inventory == "x":
+        
+        elif inventory == "x":#delete a tray
             print()
             while True:
                 try:traydel = int(input(f"{effect(22)}{effect(23)}How many trays would you delete?\n"))
@@ -137,7 +137,7 @@ def Program_run():#starts program and simple explanation
                     time.sleep(0.4)
             else:print(f"Can't delete any more trays.\n")
         
-        elif inventory == "f":
+        elif inventory == "f":#fill beakers in a tray
             _ = False#minimizes indentation
             try:pH = float(input(f"{effect(22)}{effect(23)}Input the pH of the liquid.{effect(1)}\n"))#no limit, set of all integer／decimal number
             except ValueError:#Pressure
@@ -205,8 +205,11 @@ def Program_run():#starts program and simple explanation
 
                     if _ == 1:#Makes the object
                         for fill in range(filledcount, fills):#It won't replace already filled beakers now!!!
-                            varname = input(f"\n{effect(23)}{effect(22)}Add a {effect(1)}label{effect(22)} to your beaker—it must be unique.\nIf it is not unique, it would replace the liquid in the beaker with the same label.\n{effect(1)}")
-                            globals()[trayview1].beakers[fill].fill(varname, Temp, pH, η, Vol, Mass)#Makes the object
+                            varname = input(f"\n{effect(23)}{effect(22)}Add a {effect(1)}label{effect(22)} to your beaker—it must be unique.\nIf it is not unique, it would be skipped.\n{effect(1)}")
+                            for i in globals()[trayview1].beakers:
+                                if i == varname:
+                                    break
+                            else:globals()[trayview1].beakers[fill].fill(varname, Temp, pH, η, Vol, Mass)#Makes the object
                     elif fills == 1:#the only case is 2 since 0 makes all this not happen
                         print(f"{effect(22)}{effect(3)}The beaker has been filled without information on the rest of properties; we don't need those.")
                         time.sleep(1)
@@ -220,7 +223,7 @@ def Program_run():#starts program and simple explanation
                         time.sleep(0.2)
                         print(f"The next thing you know, all the beakers are empty! No beakers were filled.")
 
-        elif inventory == "s":
+        elif inventory == "s":#sense a beaker in a tray
             print(f"\n{effect(22)}{effect(23)}Input:\n{effect(1)}{effect(3)}Temp{effect(22)}{effect(23)} to check the temperature of the liquid in a beaker\n{effect(1)}{effect(3)}pH{effect(22)}{effect(23)} to check the pH")
             print(f"{effect(1)}{effect(3)}η{effect(22)}{effect(23)} to check the viscosity\n{effect(1)}{effect(3)}Vol{effect(22)}{effect(23)} to check the volume")
             SenseType = input(f"{effect(1)}{effect(3)}Mass{effect(22)}{effect(23)} to check the mass; and\n{effect(1)}{effect(3)}ρ{effect(22)}{effect(23)} to check the density\nusing their respective sensors.{effect(1)}{effect(3)}").lower()#inputting nothing will sense it generally...
@@ -241,7 +244,7 @@ def Program_run():#starts program and simple explanation
                     print(f"{effect(22)}{effect(3)}There is no unique {effect(1)}{beakersense1}{effect(22)} in the trays. No beakers were filled.{effect(23)}")
                 if _ != -1:globals()[traysense1].beakers[_].sense(SenseType)
     
-        elif inventory == "v":
+        elif inventory == "v":#view all tray details
             print()
             if len(trays) == 1:print(f"{effect(22)}{effect(23)}There is just a tray.")
             elif len(trays) == 0:print(f"{effect(22)}{effect(23)}Not a tray there are.")
@@ -250,13 +253,11 @@ def Program_run():#starts program and simple explanation
                 print(f"{effect(1)}{effect(3)}{indivtray}{effect(22)}{effect(23)} has:{effect(22)}")
                 for _ in globals()[indivtray].beakers:
                     print(_)
-                #print all the properties of each
         
-        else:break
-    input()
+        else:break#ends program
+    print(f"{effect(3)}Program terminated.{effect(22)}")
     time.sleep(1)
     sys("cls")#"cls" for VSCode, "clear" for onlinegdb
-    time.sleep(0.4)
     print(f"{effect(3)}Program terminated.{effect(22)}")
 
 if __name__ == "__main__":Program_run()
