@@ -1,5 +1,5 @@
-#edited this part
-from rey_intal import *
+#Kianne Margarette Quiambao
+from extra_features import *
 
 class Glassware:
     def __init__(self, object_type="Glassware"):
