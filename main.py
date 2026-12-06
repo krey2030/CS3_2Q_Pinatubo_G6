@@ -24,15 +24,43 @@ Lines 201 ~ 233 — End message, and necessities for rubrics
 ※※Download the whole repository since it imports other files※※
 """
 
+"""By Kurt Ashe Rey. Intal
+description example:
+※Text effects, time module, and os module for emphasis and style
+※Reuses FA3_Pinatubo_Rey.Intal.py and upgrades it
+※[PROGRAM REQUIREMENTS MET?]
+ → collection: Lab Inventory
+ → Main class: Tray
+ → Has: Beakers
+ → add: Should add liquid in 1-5 beakers
+ → getBy1: getting temperature from specific beaker
+ → getBy2: getting pH
+ → getAll: all details of all beakers in one or all tray
+ → removeBy: empties one or all beakers in a tray
+ → count: count the filled beakers in a tray
+ → Extra:
+  → removeAll 
+ → "individual" class is the filled beaker
+ → __str__(): shows the name if the selected beaker in a selected tray
+
+ → "main" file: the one to be ran, like the program_run() function
+ → file 1: the one that would create/delete the tray and beaker, and defines they are glassware
+ → file 2: the one that would give information for beakers
+
+※※Download the whole repository since it imports other files※※
+Title for program [also we should have a theme by default i am muon-themed]
+"""
+
+
 from os import system as sys #makes it simple
 import time
 from extra_features import *
 from quiambao import *#the one that would create／delete the tray and beaker, and defines they are glassware
         
 def Program_run():#starts program and simple explanation
-    sys("cls")
+    sys("clear")
     time.sleep(0.5)
-    print(f"You opened 『{effect(1)}Unstably Living Beakers:{effect(22)} {effect(3)}Mu-own [laboratory final?]{effect(23)}』 program. This program is a system that handles beakers in a tray collection in the inventory.")
+    print(f"You opened 『{effect(1)}Unstably Living Beakers:{effect(22)} {effect(3)}Mu-own Laboratory{effect(23)}』 program. This program is a system that handles beakers in a tray collection in the inventory.")
     time.sleep(0.5)
     print(f"You can organize a tray into existence that will compose 5 beakers. You can delete the tray and view the trays too.")
     time.sleep(0.5)
@@ -51,10 +79,14 @@ def Program_run():#starts program and simple explanation
         inventory = input(f"Input {effect(1)}{effect(3)}v{effect(22)}{effect(23)} to view current trays. Otherwise, program would be terminated.{effect(1)}{effect(3)}").lower()
         time.sleep(0.5)
         if inventory == "y":#create a tray
-            varname = input(f"\n{effect(22)}{effect(23)}Name your tray with a unique name.\nIf it is not unique. it would replace the first tray.\n{effect(1)}")
-            trays.append(varname)
-            globals()[varname] = Tray()
-            trays = list(dict.fromkeys(trays))
+            varname = input(f"\n{effect(22)}{effect(23)}Name your tray with a unique name.\nIf it is not unique. it would replace the first tray.\n{effect(1)}").strip()
+            if not varname:
+                print(f"{effect(3)}A tray must have a name.{effect(23)}")
+            elif varname in trays:
+                print(f"{effect(22)}{effect(3)}A tray with that name already exists. Please use a unique name.{effect(23)}")
+            else:
+                trays.append(varname)
+                globals()[varname] = Tray()
             time.sleep(0.5)
         
         elif inventory == "x":#delete a tray
@@ -68,27 +100,30 @@ def Program_run():#starts program and simple explanation
             time.sleep(0.4)
             for indivtray in range(traydel):
                 try:print(f"Tray {effect(1)}{trays[0]}{effect(22)} has been deleted.")
-                except IndexError:None
+                except IndexError:break
                 else:
                     del globals()[trays[0]]
                     trays.pop(0)
                     time.sleep(0.4)
-            else:print(f"Can't delete any more trays.\n")
+            print(f"Can't delete any more trays.\n")
         
         elif inventory == "f":#fill beakers in a tray
             _ = False#minimizes indentation
-            try:pH = float(input(f"{effect(22)}{effect(23)}Input the pH of the liquid.{effect(1)}\n"))#no limit, set of all integer／decimal number
+            try:pH = float(input(f"{effect(22)}{effect(23)}Input the pH of the liquid.{effect(1)}\n"))
             except ValueError:#Pressure
                 print(f"{effect(22)}{effect(3)}The pH must be an integer／decimal number between 0-14.{effect(23)}")
                 time.sleep(0.1)
             else:#Temperature
-                try:Temp = float(input(f"{effect(22)}{effect(23)}Input the temperature of the liquid.【Only in °C】{effect(1)}\n"))
-                except ValueError:
-                    print(f"{effect(22)}{effect(3)}The temperature must be an integer／decimal number.{effect(23)}")
-                    time.sleep(0.1)
+                if not 0 <= pH <= 14:
+                    print(f"{effect(22)}{effect(3)}The pH must be between 0-14.{effect(23)}")
                 else:
-                    if Temp > -273.15:_ = True
-                    else:print(f"{effect(22)}{effect(3)}The temperature must be more than -273.15°C.{effect(23)}")
+                    try:Temp = float(input(f"{effect(22)}{effect(23)}Input the temperature of the liquid.【Only in °C】{effect(1)}\n"))
+                    except ValueError:
+                        print(f"{effect(22)}{effect(3)}The temperature must be an integer／decimal number.{effect(23)}")
+                        time.sleep(0.1)
+                    else:
+                        if Temp > -273.15:_ = True
+                        else:print(f"{effect(22)}{effect(3)}The temperature must be more than -273.15°C.{effect(23)}")
             if _:#Viscosity
                 try:η = float(input(f"{effect(22)}{effect(23)}Input the viscosity of the liquid.【In kg/m·s², equivalent to N·s/m², Pa·s, Pl】{effect(1)}\n"))
                 except ValueError:
@@ -100,7 +135,7 @@ def Program_run():#starts program and simple explanation
                         _ = 2
                         time.sleep(1.6)
                     else:print(f"{effect(22)}{effect(3)}The viscosity must be above 0.{effect(23)}")
-            if _:#Volume
+            if _ == 1:#Volume
                 try:Vol = float(input(f"{effect(22)}{effect(23)}Input the volume of the liquid.【In mL, equivalent to cm³】{effect(1)}\n"))
                 except ValueError:
                     print(f"{effect(22)}{effect(3)}The volume must be an integer／decimal number.{effect(23)}")
@@ -108,7 +143,7 @@ def Program_run():#starts program and simple explanation
                 else:
                     if Vol > 0:_ = True
                     else:print(f"{effect(22)}{effect(3)}The volume must be above 0.{effect(23)}")
-            if _:#Mass
+            if _ == 1:#Mass
                 try:Mass = float(input(f"{effect(22)}{effect(23)}Input the mass of the liquid.【In g】{effect(1)}\n"))
                 except ValueError:
                     print(f"{effect(22)}{effect(3)}The mass must be an integer／decimal number.{effect(23)}")
@@ -124,30 +159,48 @@ def Program_run():#starts program and simple explanation
                 try:trays.index(trayview1)
                 except ValueError:print(f"{effect(22)}{effect(3)}There is no {effect(1)}{trayview1}{effect(22)} in the trays. No beakers were filled.{effect(23)}")
                 else:
-                    while _:#Number of beakers
-                        try:fills = int(input(f"{effect(22)}{effect(23)}Input the number of beakers to fill. You can only fill one tray.{effect(1)}\n"))#In a more advanced Lab Inventory System, the user might be able to input a different glassware
+                    filledcount = sum(1 for i in globals()[trayview1].beakers if i.filled)
+                    emptycount = 5-filledcount
+                    if emptycount == 0:
+                        print(f"{effect(22)}{effect(3)}There are no empty beakers left in this tray.{effect(23)}")
+                        continue
+                    while True:#Number of beakers
+                        try:fills = int(input(f"{effect(22)}{effect(23)}Input the number of beakers to fill. You can only fill one tray.{effect(1)}\n"))
                         except ValueError:
                             print(f"{effect(22)}{effect(3)}Please input a whole number.{effect(23)}")
                             time.sleep(0.1)
                         else:
-                            filledcount=0#filled beaker counter
-                            for i in globals()[trayview1].beakers:
-                                if i.filled:filledcount+=1
                             if fills < 0:
                                 print(f"{effect(22)}{effect(3)}Please input a whole number.{effect(23)}")
                                 time.sleep(0.1)
-                            elif fills > (5-filledcount):
-                                print(f"{effect(22)}{effect(3)}You cannot input more than {5-filledcount} beakers. Please input a number between 0-{5-filledcount}.{effect(23)}")
+                            elif fills > emptycount:
+                                print(f"{effect(22)}{effect(3)}You cannot input more than {emptycount} beakers. Please input a number between 0-{emptycount}.{effect(23)}")
                             else:break
 
                     if _ == 1:#Makes the object
-                        for fill in range(filledcount, fills):#It won't replace already filled beakers now!!!
-                            varname = input(f"\n{effect(23)}{effect(22)}Add a {effect(1)}label{effect(22)} to your beaker—it must be unique.\nIf it is not unique, it would be skipped.\n{effect(1)}")
-                            for i in globals()[trayview1].beakers:
-                                if i == varname:
+                        filled = 0
+                        for fill in range(len(globals()[trayview1].beakers)):#It won't replace already filled beakers now!!!
+                            if filled == fills:break
+                            if not globals()[trayview1].beakers[fill].filled:
+                                varname = input(f"\n{effect(23)}{effect(22)}Add a {effect(1)}label{effect(22)} to your beaker—it must be unique.\nIf it is not unique, it would be skipped.\n{effect(1)}").strip()
+                                if not varname:
+                                    print(f"{effect(22)}{effect(3)}The label cannot be empty. This beaker was skipped.{effect(23)}")
+                                    continue
+                                for existingtray in trays:
+                                    for i in globals()[existingtray].beakers:
+                                        if i.filled and i.varname == varname:
+                                            break
+                                    else:
+                                        continue
                                     break
-                            else:globals()[trayview1].beakers[fill].fill(varname, Temp, pH, η, Vol, Mass)#Makes the object
-                    elif fills == 1:#the only case is 2 since 0 makes all this not happen
+                                else:
+                                    globals()[trayview1].beakers[fill].fill(varname, Temp, pH, η, Vol, Mass)
+                                    filled += 1
+                                    continue
+                                print(f"{effect(22)}{effect(3)}That label already exists. This beaker was skipped.{effect(23)}")
+                        if filled < fills:
+                            print(f"{effect(22)}{effect(3)}Only {filled} beaker(s) were filled because some labels were skipped.{effect(23)}")
+                    elif _ == 2:#the only case is 2 since 0 makes all this not happen
                         print(f"{effect(22)}{effect(3)}The beaker has been filled without information on the rest of properties; we don't need those.")
                         time.sleep(1)
                         print(f"The \"liquid\" starts to creep out the surface of the beaker. It's a superfluid!")
@@ -163,7 +216,7 @@ def Program_run():#starts program and simple explanation
         elif inventory == "s":#sense a beaker in a tray
             print(f"\n{effect(22)}{effect(23)}Input:\n{effect(1)}{effect(3)}Temp{effect(22)}{effect(23)} to check the temperature of the liquid in a beaker\n{effect(1)}{effect(3)}pH{effect(22)}{effect(23)} to check the pH")
             print(f"{effect(1)}{effect(3)}η{effect(22)}{effect(23)} to check the viscosity\n{effect(1)}{effect(3)}Vol{effect(22)}{effect(23)} to check the volume")
-            SenseType = input(f"{effect(1)}{effect(3)}Mass{effect(22)}{effect(23)} to check the mass; and\n{effect(1)}{effect(3)}ρ{effect(22)}{effect(23)} to check the density\nusing their respective sensors.{effect(1)}{effect(3)}").lower()#inputting nothing will sense it generally...
+            SenseType = input(f"{effect(1)}{effect(3)}Mass{effect(22)}{effect(23)} to check the mass; and\n{effect(1)}{effect(3)}ρ{effect(22)}{effect(23)} to check the density\nusing their respective sensors.{effect(1)}{effect(3)}").strip().lower()
             print(f"{effect(22)}{effect(23)}List of trays:")
             for tray in trays:print(f"{effect(1)}{tray}{effect(22)}")
             traysense1 = input(f"{effect(22)}{effect(23)}Input the tray to sense a beaker of.\n{effect(1)}")
@@ -173,13 +226,17 @@ def Program_run():#starts program and simple explanation
                 print(f"{effect(1)}{effect(3)}{traysense1}{effect(22)}{effect(23)} has:{effect(22)}")
                 for _ in globals()[traysense1].beakers:
                     print(_)
-                beakersense1 = input(f"{effect(22)}Input the label of the unique beaker to sense.\n{effect(1)}")
+                beakersense1 = input(f"{effect(22)}Input the label of the unique beaker to sense.\n{effect(1)}").strip()
                 for _ in range(len(globals()[traysense1].beakers)):
-                    if globals()[traysense1].beakers[_].varname == beakersense1:break
+                    if globals()[traysense1].beakers[_].varname == beakersense1 and globals()[traysense1].beakers[_].filled:break
                 else:
                     _=-1
                     print(f"{effect(22)}{effect(3)}There is no unique {effect(1)}{beakersense1}{effect(22)} in the trays. No beakers were filled.{effect(23)}")
-                if _ != -1:globals()[traysense1].beakers[_].sense(SenseType)
+                if _ != -1:
+                    if SenseType in ("temp", "ph", "η", "vol", "mass", "ρ"):
+                        globals()[traysense1].beakers[_].sense(SenseType)
+                    else:
+                        print(f"{effect(22)}{effect(3)}Please input a valid sensor property.{effect(23)}")
     
         elif inventory == "v":#view all tray details
             print()
@@ -191,10 +248,10 @@ def Program_run():#starts program and simple explanation
                 for _ in globals()[indivtray].beakers:
                     print(_)
         
-        else:break#ends program
+        else:break
     print(f"{effect(3)}Program terminated.{effect(22)}")
     time.sleep(1)
-    sys("cls")#"cls" for VSCode, "clear" for onlinegdb
+    sys("clear")#"cls" for VSCode, "clear" for onlinegdb
     print(f"{effect(3)}Program terminated.{effect(22)}")
 
 if __name__ == "__main__":Program_run()
