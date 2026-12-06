@@ -1,4 +1,4 @@
-"""By Kurt Ashe Rey. Intal #
+"""By Kurt Ashe Rey. Intal 
 description example:
 ※Text effects, time module, and os module for emphasis and style
 ※Reuses FA3_Pinatubo_Rey.Intal.py and upgrades it
@@ -24,13 +24,14 @@ description example:
 ※※Download the whole repository since it imports other files※※
 Title for program kasi i am muon themed, and explanation on how to use program  
 """
+
 from os import system as sys #makes it simple
 import time
 from important_module import *
 #from _lastname1_ import *#the one that would create/delete the tray and beaker, and defines they are glassware
 #from _lastname2_ import *#the one that would give information for beakers
 
-"""#the one that would give information for beakers
+#the one that would give information for beakers
 from abc import *   
 class Sensor(ABC):
     @abstractmethod
@@ -49,49 +50,51 @@ class MassMeasure(Sensor):
     def get_reading(self):print(f"{effect(22)}{effect(23)}The Mass in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Mass}g{effect(22)}")
 class ρCalc(Sensor):
     def get_reading(self):print(f"{effect(22)}{effect(23)}The Density in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Mass/self.Vol}g/mL{effect(22)}")
-"""
 
-"""#the one that would create/delete the tray and beaker, and defines they are glassware
+
+#the one that would create/delete the tray and beaker, and defines they are glassware
 class Glassware:
     def __init__(self, object_type="Glassware"):
         self.object_type = object_type
-    
+
 class Beaker(Glassware):
     def __init__(self, object_type="Glassware"):
         super().__init__(object_type)
         self.filled = False
         self.varname = None
-    def fill(self, varname, Temp, pH, η, Vol, Mass):
-        self.varname = varname
+
+    def fill(self, varname, Temp, pH, property3=None, property4=None, property5=None):
         self.Temp = Temp
         self.pH = pH
-        self.η = η
-        self.Vol = Vol
-        self.Mass = Mass
         self.filled = True
+        self.varname = varname
+
     def sense(self, SenseType):
         if self.filled:
-            if SenseType == "temp":TempSensor.get_reading(self)
-            elif SenseType == "ph":PHSensor.get_reading(self)
-            elif SenseType == "η":ηSensor.get_reading(self)
-            elif SenseType == "vol":VolMeasure.get_reading(self)
-            elif SenseType == "mass":MassMeasure.get_reading(self)
-            elif SenseType == "ρ":ρCalc.get_reading(self)
-            else:Sensor().get_reading(self)#without the parenthesis, it doesnt work, also intentional error
-        
+            if SenseType == "temp":
+                TempSensor.get_reading(self)
+            elif SenseType == "ph":
+                PHSensor.get_reading(self)
+            else:
+                print("Invalid sensor type.")
+
     def __str__(self):
-        if self.filled:return f"Filled {effect(3)}{self.object_type}{effect(23)} Beaker labeled {effect(1)}{self.varname}{effect(22)}"
-        else:return f"{effect(1)}Empty {effect(3)}{self.object_type}{effect(23)} Beaker{effect(22)}"
+        if self.filled:
+            return f"Filled {effect(3)}{self.object_type}{effect(23)} Beaker labeled {effect(1)}{self.varname}{effect(22)}"
+        else:
+            return f"{effect(1)}Empty {effect(3)}{self.object_type}{effect(23)} Beaker{effect(22)}"
+
 
 class Tray:
     def __init__(self):
         print(f"{effect(22)}{effect(3)}A tray was organized into existence in the inventory.{effect(23)}")
         self.beakers = [Beaker() for _ in range(5)]
         print(f"A {Beaker().object_type} beaker was composed by the tray.")
+
     def __del__(self):
         del self.beakers
-        print(f"{effect(3)}The beakers from the tray is lost into the system. You can't see it in the inventory anymore..\n{effect(23)}")#To avoid duplicates. is this foreshadowing a future game.
-"""
+        print(f"{effect(3)}The beakers from the tray is lost into the system. You can't see it in the inventory anymore..\n{effect(23)}")
+
         
 def Program_run():#starts program and simple explanation
     sys("cls")
