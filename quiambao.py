@@ -28,7 +28,7 @@ class Beaker(Glassware):
             elif SenseType == "Vol":VolMeasure.get_reading(self)
             elif SenseType == "mass":MassMeasure.get_reading(self)
             elif SenseType == "ρ":ρCalc.get_reading(self)
-            else:
+            else:None#tanggalin none when fixing it
                 """ → IF NOT LET THE ERROR HAPPEN
                 try: Sensor().get_reading(self)#without the parenthesis, it doesnt work; also intentional error  
                 except TypeError:print(f"{effect(3)}Can't instantiate abstract class Sensor with abstract method get_reading{effect(23)}"
