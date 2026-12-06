@@ -1,7 +1,7 @@
 """Kurt Ashe Rey. Intal
-Table of Contents
+※Table of Contents
 Lines 1 ~ 24— Table of Contents and important message
-Lines 25 ~ 30 — Imports
+Lines 27 ~ 30 — Imports
 Function at line 32 — Main program
 Lines 69~73 — Description
 Lines 52~57 — Case: creating a tray
@@ -28,7 +28,6 @@ from os import system as sys #makes it simple
 import time
 from extra_features import *
 from quiambao import *#the one that would create／delete the tray and beaker, and defines they are glassware
-from _lastname2_ import *#the one that would give information for beakers
         
 def Program_run():#starts program and simple explanation
     sys("cls")
@@ -198,7 +197,8 @@ def Program_run():#starts program and simple explanation
     sys("cls")#"cls" for VSCode, "clear" for onlinegdb
     print(f"{effect(3)}Program terminated.{effect(22)}")
 
-if __name__ == "__main__":Program_run()
+if __name__ == "__main__":Program_run()
+
 """
 • It is long enough so I included Table of Contents.
 
