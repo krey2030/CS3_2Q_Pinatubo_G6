@@ -1,33 +1,37 @@
 """Table of Contents
 Lines 1 ~ 22 — Table of Contents and important message
 Lines 23 ~ 25 — Imports
-Class at line 27 — Publication Class
-Class at line 43 — Book Subclass
-Class at line 56 — Magazine Subclass
-Lines 69~73 — Introduction
-Lines 75~99 — Sample use of the classes
-Lines 75~85 — Creating the objects
-Lines 87~99 — Displaying the objects
-Lines 101~205 — Using your classes yourself with input
-Lines 103,104 — Action input
-Lines 106~133 — Creating Attributes of Publication
-Lines 135~157 — Creating the Publication
-Lines 159~163 — View Publications
-Lines 165~190 — Set Publication information
-Lines 192~203 — Deleting Publications
+Function at line 27 — Main program
+Lines 69~73 — Description
+Lines 101~205 — Case: creating a tray
+Lines 103,104 — Case: deleting a tray
+Lines 106~133 — Case: filling beakers in a tray
+Lines 135~157 — Getting the information for pH
+Lines 135~157 — Getting the information for Temperature
+Lines 135~157 — Getting the information for Viscosity
+Lines 135~157 — Getting the information for Volume
+Lines 135~157 — Getting the information for Mass
+Lines 159~163 — Picking which Tray
+Lines 165~190 — Inputting how many beakers to fill in the tray
+Lines 192~203 — Make the object; uses the imported class
+Lines 192~203 — Weird phenomenon...
+Lines 192~203 — Case: Using sensor on a filled beaker to get information on property
+Lines 192~203 — Case: Viewing all empty beakers and filled beakers and the names of filled beakers in all trays
 Lines 213 ~ 252 — End message, and necessities for rubrics
 
-※Used for reference: https://github.com/krey2030/CS3/blob/main/Q1/q1_sg7_pinatubo_rey.intal.py
-※IMPORTANT; needed to be downloaded alongside this: https://github.com/krey2030/CS3/blob/main/important_module.py
+※Reuses FA3_Pinatubo_Rey.Intal.py and upgrades it
+※※Download the whole repository since it imports other files※※
 """
+
 from os import system as sys #makes it simple
 import time
-from important_module import *
+from rey_intal import *
 from quiambao import *#the one that would create／delete the tray and beaker, and defines they are glassware
 from _lastname2_ import *#the one that would give information for beakers
 
 """
 #the one that would give information for beakers
+from rey_intal import *
 from abc import *   
 class Sensor(ABC):
     @abstractmethod
