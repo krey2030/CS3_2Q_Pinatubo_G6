@@ -1,4 +1,4 @@
-#[YOURE NAME
+#Yazmin Kassandra E. Mundo
 from extra_features import *
 from abc import *   
 
