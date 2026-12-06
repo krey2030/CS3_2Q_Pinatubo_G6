@@ -1,23 +1,23 @@
 """Table of Contents
-Lines 1 ~ 22 — Table of Contents and important message
-Lines 23 ~ 25 — Imports
-Function at line 27 — Main program
+Lines 1 ~ 24— Table of Contents and important message
+Lines 25 ~ 30 — Imports
+Function at line 32 — Main program
 Lines 69~73 — Description
-Lines 101~205 — Case: creating a tray
-Lines 103,104 — Case: deleting a tray
-Lines 106~133 — Case: filling beakers in a tray
-Lines 135~157 — Getting the information for pH
-Lines 135~157 — Getting the information for Temperature
-Lines 135~157 — Getting the information for Viscosity
-Lines 135~157 — Getting the information for Volume
-Lines 135~157 — Getting the information for Mass
-Lines 159~163 — Picking which Tray
-Lines 165~190 — Inputting how many beakers to fill in the tray
-Lines 192~203 — Make the object; uses the imported class
-Lines 192~203 — Weird phenomenon...
-Lines 192~203 — Case: Using sensor on a filled beaker to get information on property
-Lines 192~203 — Case: Viewing all empty beakers and filled beakers and the names of filled beakers in all trays
-Lines 213 ~ 252 — End message, and necessities for rubrics
+Lines 52~57 — Case: creating a tray
+Lines 59~75 — Case: deleting a tray
+Lines 77~161 — Case: filling beakers in a tray
+Lines 79~82 — Getting the information for pH
+Lines 83~90 — Getting the information for Temperature
+Lines 91~101 — Getting the information for Viscosity
+Lines 102~109 — Getting the information for Volume
+Lines 110~117 — Getting the information for Mass
+Lines 119~124 — Picking which Tray
+Lines 125~140 — Inputting how many beakers to fill in the tray
+Lines 142~148 — Make the object; uses the imported class
+Lines 149~160 — Weird phenomenon...
+Lines 162~181 — Case: Using sensor on a filled beaker to get information on property
+Lines 183~191 — Case: Viewing all empty beakers and filled beakers and the names of filled beakers in all trays
+Lines 201 ~ 233 — End message, and necessities for rubrics
 
 ※Reuses FA3_Pinatubo_Rey.Intal.py and upgrades it
 ※※Download the whole repository since it imports other files※※
@@ -28,29 +28,6 @@ import time
 from rey_intal import *
 from quiambao import *#the one that would create／delete the tray and beaker, and defines they are glassware
 from _lastname2_ import *#the one that would give information for beakers
-
-"""
-#the one that would give information for beakers
-from rey_intal import *
-from abc import *   
-class Sensor(ABC):
-    @abstractmethod
-    def get_reading(self):#the getBy function
-        None#my preference rather than pass [Yaz you can make it pass if you want, otherwise remove this comment]
-
-class TempSensor(Sensor):
-    def get_reading(self):print(f"{effect(22)}{effect(23)}The temperature in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Temp}°C.{effect(22)}")
-class PHSensor(Sensor):
-    def get_reading(self):print(f"{effect(22)}{effect(23)}The pH in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.pH}{effect(22)}")
-class ηSensor(Sensor):
-    def get_reading(self):print(f"{effect(22)}{effect(23)}The Viscosity in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.η}kg/m·s²{effect(22)}")
-class VolMeasure(Sensor):
-    def get_reading(self):print(f"{effect(22)}{effect(23)}The Volume in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Vol}mL{effect(22)}")
-class MassMeasure(Sensor):
-    def get_reading(self):print(f"{effect(22)}{effect(23)}The Mass in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Mass}g{effect(22)}")
-class ρCalc(Sensor):
-    def get_reading(self):print(f"{effect(22)}{effect(23)}The Density in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Mass/self.Vol}g/mL{effect(22)}")
-"""
         
 def Program_run():#starts program and simple explanation
     sys("cls")
@@ -67,6 +44,7 @@ def Program_run():#starts program and simple explanation
     time.sleep(0.5)
     print(f"{effect(3)}...Yes, the tray itself will compose the beakers. When the tray is deleted, the beakers would also be lost.\n")
     time.sleep(0.5)
+    
     trays = []
     while True:#Example Input
         print(f"{effect(22)}Input {effect(1)}{effect(3)}y{effect(22)}{effect(23)} to create a tray, {effect(1)}{effect(3)}x{effect(22)}{effect(23)} to delete a tray, {effect(1)}{effect(3)}f{effect(22)}{effect(23)} to fill a beaker, {effect(1)}{effect(3)}s{effect(22)}{effect(23)} to sense a beaker.")
@@ -103,7 +81,6 @@ def Program_run():#starts program and simple explanation
             except ValueError:#Pressure
                 print(f"{effect(22)}{effect(3)}The pH must be an integer／decimal number between 0-14.{effect(23)}")
                 time.sleep(0.1)
-            
             else:#Temperature
                 try:Temp = float(input(f"{effect(22)}{effect(23)}Input the temperature of the liquid.【Only in °C】{effect(1)}\n"))
                 except ValueError:
