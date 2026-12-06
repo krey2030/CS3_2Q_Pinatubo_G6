@@ -39,7 +39,6 @@ class Beaker(Glassware):
         else:
             return f"{effect(1)}Empty {effect(3)}{self.object_type}{effect(23)} Beaker{effect(22)}"
 
-
 class Tray:
     def __init__(self):
         print(f"{effect(22)}{effect(3)}A tray was organized into existence in the inventory.{effect(23)}")
