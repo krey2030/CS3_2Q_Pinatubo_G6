@@ -218,31 +218,6 @@ def Program_run():#starts program and simple explanation
 
 if __name__ == "__main__":Program_run()
 
-
-description example:
-※Text effects, time module, and os module for emphasis and style
-※Reuses FA3_Pinatubo_Rey.Intal.py and upgrades it
-※[PROGRAM REQUIREMENTS MET?]
- → collection: Lab Inventory
- → Main class: Tray
- → Has: Beakers
- → add: Should add liquid in 1-5 beakers
- → getBy1: getting temperature from specific beaker
- → getBy2: getting pH
- → getAll: all details of all beakers in one or all tray
- → removeBy: empties one or all beakers in a tray
- → count: count the filled beakers in a tray
- → Extra:
-  → removeAll 
- → "individual" class is the filled beaker
- → __str__(): shows the name if the selected beaker in a selected tray
-
- → "main" file: the one to be ran, like the program_run() function
- → file 1: the one that would create／elete the tray and beaker, and defines they are glassware
- → file 2: the one that would give information for beakers
-
-※※Download the whole repository since it imports other files※※
-Title for program kasi i am muon themed, and explanation on how to use program  
 """
 • It is long enough so I included Table of Contents.
 
@@ -262,39 +237,16 @@ Following Specifications:
   →The program would loop unless an input that doesn't do any action, it would finally end. The user is also informed.
 
 Working with multiple files:
-    →main file imports a
-    →Book and Magazine is inherited from Publication.
-    →Objects in the example are provided, and you can create your own objects and also alter the sample objects.
-    →Hopefully no errors.
+    →main file imports the other file, and my file for text emphasis
+    →other files also imports my file for text emphasis
+    →my file contains unused classes/functions, but is used in different repositories, and is detached from this assessment
+    →individual name is present
 
-
-    Code Efficiency:
-    →display_info() would also display number of pages or issue number.
-    →Methods are used in the sample and can be used when creating your own objects.
-    Good coding practice:
-    →Comments are present naman
-    →Variables aren't nonsense naman ata
-
-    Error handling:
-    →ALOT of error handling; implementing the delete actions was so difficult and everything needs alot of debugging but finally works seemingly perfectly.
-    Portfolio → Portfolio was updated naman
-    →There's an error AttributeError, but it apparently the program keeps running normally.
-
-    Creativity:
-    →Obvious naman andami ko nilagay dito
-    →Table of Contents
-    →Effect function like my usual style
-    →Delete function
-    →Creating your own objects
-    →Basta napakadami
-
-※stupidly used AI many times since it returns AttributeError. The problem is literally because of inconsistency. self.title = __title instead of self.__title = __title
-    →Google would never gives personalized results, my case is a bit specific yata
-    →The other time, also looking for the word "personalized" which is ironic. Google wouldn't have gave me the word, but AI would be personalized...
-    →and again, trying to delete publications, it sucks to use AI, im sorry
-    →nothing was copy pasted from AI (that i did not originally write)
-    →I ended up getting rid of "program_run" function and if __name__ = "__main__" because there's problems with using locals()
-
-• This took a whole day to make. 【Combined with yesterday Oct.16,2026 class】【About 11 hours ata】
-• A project under "Spider Commuons" which is like my new "company name"
+Following Rubrics:
+  →Main program imports both classes, and menu loops after doing an action
+  →Container class is the tray and beakers....
+  →Individual class is the Sensors..? mostly probably
+  
+• A project under "Spider Commuons" which is like my new "company name", and is a collaboration too
+• Has title for program kasi i am muon themed, and explanation on how to use program  
 """
