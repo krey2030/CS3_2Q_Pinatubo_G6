@@ -52,7 +52,7 @@ class ρCalc(Sensor):
     def get_reading(self):print(f"{effect(22)}{effect(23)}The Density in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Mass/self.Vol}g/mL{effect(22)}")
 
 
-#the one that would create/delete the tray and beaker, and defines they are glassware
+#the one that would create/delete the tray and beaker, and defines they are glassware - this one done by Kianne Margarette Q. Quiambao
 class Glassware:
     def __init__(self, object_type="Glassware"):
         self.object_type = object_type
