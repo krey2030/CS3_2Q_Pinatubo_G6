@@ -1,6 +1,7 @@
+#[YOURE NAME
 from extra_features import *
-
 from abc import *   
+
 class Sensor(ABC):
     @abstractmethod
     def get_reading(self):#the getBy function
