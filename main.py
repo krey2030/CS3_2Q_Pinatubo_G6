@@ -1,28 +1,24 @@
-"""By Kurt Ashe Rey. Intal
-description example:
-※Text effects, time module, and os module for emphasis and style
-※Reuses FA3_Pinatubo_Rey.Intal.py and upgrades it
-※[PROGRAM REQUIREMENTS MET?]
- → collection: Lab Inventory
- → Main class: Tray
- → Has: Beakers
- → add: Should add liquid in 1-5 beakers
- → getBy1: getting temperature from specific beaker
- → getBy2: getting pH
- → getAll: all details of all beakers in one or all tray
- → removeBy: empties one or all beakers in a tray
- → count: count the filled beakers in a tray
- → Extra:
-  → removeAll 
- → "individual" class is the filled beaker
- → __str__(): shows the name if the selected beaker in a selected tray
+"""Table of Contents
+Lines 1 ~ 22 — Table of Contents and important message
+Lines 23 ~ 25 — Imports
+Class at line 27 — Publication Class
+Class at line 43 — Book Subclass
+Class at line 56 — Magazine Subclass
+Lines 69~73 — Introduction
+Lines 75~99 — Sample use of the classes
+Lines 75~85 — Creating the objects
+Lines 87~99 — Displaying the objects
+Lines 101~205 — Using your classes yourself with input
+Lines 103,104 — Action input
+Lines 106~133 — Creating Attributes of Publication
+Lines 135~157 — Creating the Publication
+Lines 159~163 — View Publications
+Lines 165~190 — Set Publication information
+Lines 192~203 — Deleting Publications
+Lines 213 ~ 252 — End message, and necessities for rubrics
 
- → "main" file: the one to be ran, like the program_run() function
- → file 1: the one that would create／elete the tray and beaker, and defines they are glassware
- → file 2: the one that would give information for beakers
-
-※※Download the whole repository since it imports other files※※
-Title for program kasi i am muon themed, and explanation on how to use program  
+※Used for reference: https://github.com/krey2030/CS3/blob/main/Q1/q1_sg7_pinatubo_rey.intal.py
+※IMPORTANT; needed to be downloaded alongside this: https://github.com/krey2030/CS3/blob/main/important_module.py
 """
 from os import system as sys #makes it simple
 import time
@@ -51,15 +47,6 @@ class MassMeasure(Sensor):
 class ρCalc(Sensor):
     def get_reading(self):print(f"{effect(22)}{effect(23)}The Density in beaker {effect(1)}{self.varname}{effect(22)} is {effect(1)}{self.Mass/self.Vol}g/mL{effect(22)}")
 """
-
-class Tray:
-    def __init__(self):
-        print(f"{effect(22)}{effect(3)}A tray was organized into existence in the inventory.{effect(23)}")
-        self.beakers = [Beaker() for _ in range(5)]
-        print(f"A {Beaker().object_type} beaker was composed by the tray.")
-    def __del__(self):
-        del self.beakers
-        print(f"{effect(3)}The beakers from the tray is lost into the system. You can't see it in the inventory anymore..\n{effect(23)}")#To avoid duplicates. is this foreshadowing a future game.
         
 def Program_run():#starts program and simple explanation
     sys("cls")
@@ -230,3 +217,84 @@ def Program_run():#starts program and simple explanation
     print(f"{effect(3)}Program terminated.{effect(22)}")
 
 if __name__ == "__main__":Program_run()
+
+
+description example:
+※Text effects, time module, and os module for emphasis and style
+※Reuses FA3_Pinatubo_Rey.Intal.py and upgrades it
+※[PROGRAM REQUIREMENTS MET?]
+ → collection: Lab Inventory
+ → Main class: Tray
+ → Has: Beakers
+ → add: Should add liquid in 1-5 beakers
+ → getBy1: getting temperature from specific beaker
+ → getBy2: getting pH
+ → getAll: all details of all beakers in one or all tray
+ → removeBy: empties one or all beakers in a tray
+ → count: count the filled beakers in a tray
+ → Extra:
+  → removeAll 
+ → "individual" class is the filled beaker
+ → __str__(): shows the name if the selected beaker in a selected tray
+
+ → "main" file: the one to be ran, like the program_run() function
+ → file 1: the one that would create／elete the tray and beaker, and defines they are glassware
+ → file 2: the one that would give information for beakers
+
+※※Download the whole repository since it imports other files※※
+Title for program kasi i am muon themed, and explanation on how to use program  
+"""
+• It is long enough so I included Table of Contents.
+
+Following Specifications:
+ 1.a system that handles a collection of Beaker in a Tray
+ 2.A Tray "has a" beakers; at the same time beakers "has a" properties
+ 3.→Can add trays, and add liquid to beakers in a tray
+   →Can get a specific detail of a beaker in a tray using a sensor
+   →Can view all empty beakers in all trays, and see the names of all filled beakers
+   →Can remove trays
+   →counts the number of trays, and there is a set amount of beakers in each tray
+ 4.individual class is the beaker
+  →Once filled, it gets 6 properties:Temperature 【Temp】, pH, Viscosity【η】, Volume 【Vol】, Mass, and its own unique name 【varname】
+  →Implements __str__() function, that returns whether the beaker is filled or not, and if filled, the name
+ 5.Main file runs program, where user can do all stuff
+  →All specifications already referred in 3
+  →The program would loop unless an input that doesn't do any action, it would finally end. The user is also informed.
+
+Working with multiple files:
+    →main file imports a
+    →Book and Magazine is inherited from Publication.
+    →Objects in the example are provided, and you can create your own objects and also alter the sample objects.
+    →Hopefully no errors.
+
+
+    Code Efficiency:
+    →display_info() would also display number of pages or issue number.
+    →Methods are used in the sample and can be used when creating your own objects.
+    Good coding practice:
+    →Comments are present naman
+    →Variables aren't nonsense naman ata
+
+    Error handling:
+    →ALOT of error handling; implementing the delete actions was so difficult and everything needs alot of debugging but finally works seemingly perfectly.
+    Portfolio → Portfolio was updated naman
+    →There's an error AttributeError, but it apparently the program keeps running normally.
+
+    Creativity:
+    →Obvious naman andami ko nilagay dito
+    →Table of Contents
+    →Effect function like my usual style
+    →Delete function
+    →Creating your own objects
+    →Basta napakadami
+
+※stupidly used AI many times since it returns AttributeError. The problem is literally because of inconsistency. self.title = __title instead of self.__title = __title
+    →Google would never gives personalized results, my case is a bit specific yata
+    →The other time, also looking for the word "personalized" which is ironic. Google wouldn't have gave me the word, but AI would be personalized...
+    →and again, trying to delete publications, it sucks to use AI, im sorry
+    →nothing was copy pasted from AI (that i did not originally write)
+    →I ended up getting rid of "program_run" function and if __name__ = "__main__" because there's problems with using locals()
+
+• This took a whole day to make. 【Combined with yesterday Oct.16,2026 class】【About 11 hours ata】
+• A project under "Spider Commuons" which is like my new "company name"
+"""
