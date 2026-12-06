@@ -10,20 +10,24 @@ class Beaker(Glassware):
         self.filled = False
         self.varname = None
 
-    def fill(self, varname, Temp, pH, property3=None, property4=None, property5=None):
+    def fill(self, varname, Temp, pH, η, Vol, Mass):
+        self.varname = varname
         self.Temp = Temp
         self.pH = pH
+        self.η = η
+        self.Vol = Vol
+        self.Mass = Mass
         self.filled = True
-        self.varname = varname
 
     def sense(self, SenseType):
         if self.filled:
-            if SenseType == "temp":
-                TempSensor.get_reading(self)
-            elif SenseType == "ph":
-                PHSensor.get_reading(self)
-            else:
-                print("Invalid sensor type.")
+            if SenseType == "temp":TempSensor.get_reading(self)
+            elif SenseType == "ph":PHSensor.get_reading(self)
+            elif SenseType == "η":ηSensor.get_reading(self)
+            elif SenseType == "Vol":VolMeasure.get_reading(self)
+            elif SenseType == "mass":MassMeasure.get_reading(self)
+            elif SenseType == "ρ":ρCalc.get_reading(self)
+            else:Sensor().get_reading(self)#[EXPLAIN WHY IT CANNOT HAPPEN (kasi nga it's handled in main file diba)]
 
     def __str__(self):
         if self.filled:
